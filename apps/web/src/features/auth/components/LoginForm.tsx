@@ -35,6 +35,7 @@ export default function LoginForm() {
       await login({
         email: data.email,
         password: data.password,
+        rememberMe: data.rememberMe
       });
 
       navigate("/channels/@me", { replace: true });
