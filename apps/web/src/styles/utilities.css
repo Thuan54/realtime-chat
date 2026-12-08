@@ -1,0 +1,59 @@
+.u-hidden {
+  display: none !important;
+}
+
+.u-flex {
+  display: flex;
+}
+
+.u-grid {
+  display: grid;
+}
+
+.u-block {
+  display: block;
+}
+
+.u-relative {
+  position: relative;
+}
+
+.u-absolute {
+  position: absolute;
+}
+
+.u-full-width {
+  width: 100%;
+}
+
+.u-full-height {
+  height: 100%;
+}
+
+.u-overflow-hidden {
+  overflow: hidden;
+}
+
+.u-truncate {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.u-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.u-gap-sm {
+  gap: var(--space-2);
+}
+
+.u-gap-md {
+  gap: var(--space-4);
+}
+
+.u-gap-lg {
+  gap: var(--space-6);
+}
