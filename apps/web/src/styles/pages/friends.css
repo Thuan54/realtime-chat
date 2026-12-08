@@ -1,0 +1,43 @@
+.friends-layout {
+  width: 100%;
+  padding: var(--space-6);
+}
+
+.friends-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: var(--space-6);
+}
+
+.friends-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.friend-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.friend-item:hover {
+  background: var(--surface-hover);
+}
+
+.friend-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.friend-actions {
+  display: flex;
+  gap: 8px;
+}
+
+.friend-status {
+  color: var(--text-muted);
+  font-size: var(--text-sm);
+}
