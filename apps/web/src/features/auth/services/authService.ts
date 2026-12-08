@@ -1,7 +1,6 @@
-import { api, setAccessToken } from "../../../lib/axios";
+import { api } from "../../../lib/axios";
 
 import type {
-  AuthResponse,
   AuthUser,
   LoginCredentials,
   RegisterCredentials,
@@ -15,42 +14,22 @@ interface ApiResponse<T> {
 }
 
 export const authService = {
-  async login(data: LoginCredentials): Promise<AuthResponse> {
-    const response = await api.post<ApiResponse<AuthResponse>>(
+  async login(data: LoginCredentials): Promise<AuthUser> {
+    const response = await api.post<ApiResponse<{ user: AuthUser }>>(
       "/auth/login",
       data
     );
 
-    const result = response.data.data;
-
-    setAccessToken(result.accessToken);
-
-    return result;
+    return response.data.data.user;
   },
 
-  async register(data: RegisterCredentials): Promise<AuthResponse> {
-    const response = await api.post<ApiResponse<AuthResponse>>(
+  async register(data: RegisterCredentials): Promise<AuthUser> {
+    const response = await api.post<ApiResponse<{ user: AuthUser }>>(
       "/auth/register",
       data
     );
 
-    const result = response.data.data;
-
-    setAccessToken(result.accessToken);
-
-    return result;
-  },
-
-  async refresh(): Promise<string> {
-    const response = await api.post<
-      ApiResponse<{ accessToken: string }>
-    >("/auth/refresh");
-
-    const token = response.data.data.accessToken;
-
-    setAccessToken(token);
-
-    return token;
+    return response.data.data.user;
   },
 
   async getCurrentUser(): Promise<AuthUser> {
@@ -62,11 +41,7 @@ export const authService = {
   },
 
   async logout(): Promise<void> {
-    try {
-      await api.post("/auth/logout");
-    } finally {
-      setAccessToken(null);
-    }
+    await api.post("/auth/logout");
   },
 
   async forgotPassword(

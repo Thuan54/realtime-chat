@@ -19,6 +19,7 @@ export interface ForgotPasswordValues {
 export interface AuthUser {
   id: string;
   username: string;
+  displayName: string | null;
   email: string;
   avatarUrl: string | null;
   bio: string | null;
@@ -26,14 +27,10 @@ export interface AuthUser {
   createdAt: string;
 }
 
-export interface AuthResponse {
-  user: AuthUser;
-  accessToken: string;
-}
-
 export interface LoginCredentials {
   email: string;
   password: string;
+  rememberMe: boolean;
 }
 
 export interface RegisterCredentials {
