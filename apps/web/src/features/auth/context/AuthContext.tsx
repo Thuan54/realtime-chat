@@ -7,16 +7,15 @@ import {
 } from "react";
 
 import { authService } from "../services/authService";
-import { setAccessToken } from "../../../lib/axios";
 
 import type {
+  AuthContextValue,
   AuthUser,
   LoginCredentials,
   RegisterCredentials,
-  AuthContextValue,
 } from "../types/auth.types";
 
-export const AuthContext = createContext<AuthContextValue | null>(null);
+export const AuthContext = createContext<AuthContextValue | undefined>(undefined);
 
 interface AuthProviderProps {
   children: ReactNode;
@@ -26,85 +25,57 @@ export function AuthProvider({ children }: AuthProviderProps) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const login = useCallback(async (data: LoginCredentials) => {
-    const result = await authService.login(data);
-    setUser(result.user);
-  }, []);
-
-  const register = useCallback(async (data: RegisterCredentials) => {
-    const result = await authService.register(data);
-    setUser(result.user);
-  }, []);
-
-  const logout = useCallback(async () => {
+  // Restore authentication when application starts.
+  const initializeAuth = useCallback(async () => {
     try {
-      await authService.logout();
-    } finally {
+      const currentUser = await authService.getCurrentUser();
+
+      setUser(currentUser);
+    } catch {
       setUser(null);
+    } finally {
+      setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    let active = true;
+    void initializeAuth();
+  }, [initializeAuth]);
 
-    const initializeAuth = async () => {
-      try {
-        await authService.refresh();
+  // Login
+  const login = async (data: LoginCredentials): Promise<void> => {
+    const authenticatedUser = await authService.login(data);
 
-        const currentUser = await authService.getCurrentUser();
+    setUser(authenticatedUser);
+  };
 
-        if (active) {
-          setUser(currentUser);
-        }
-      } catch {
-        setAccessToken(null);
+  // Register
+  const register = async (
+    data: RegisterCredentials
+  ): Promise<void> => {
+    const authenticatedUser = await authService.register(data);
 
-        if (active) {
-          setUser(null);
-        }
-      } finally {
-        if (active) {
-          setIsLoading(false);
-        }
-      }
-    };
+    setUser(authenticatedUser);
+  };
 
-    initializeAuth();
+  // Logout
+  const logout = async (): Promise<void> => {
+    await authService.logout();
 
-    return () => {
-      active = false;
-    };
-  }, []);
+    setUser(null);
+  };
 
-  useEffect(() => {
-    const handleSessionExpired = () => {
-      setUser(null);
-    };
-
-    window.addEventListener(
-      "auth:session-expired",
-      handleSessionExpired
-    );
-
-    return () => {
-      window.removeEventListener(
-        "auth:session-expired",
-        handleSessionExpired
-      );
-    };
-  }, []);
+  const value: AuthContextValue = {
+    user,
+    isAuthenticated: user !== null,
+    isLoading,
+    login,
+    register,
+    logout,
+  };
 
   return (
-    <AuthContext.Provider
-      value={{
-        user,
-        isAuthenticated: Boolean(user),
-        isLoading,
-        login,
-        register,
-        logout,
-      }}
-    >
+    <AuthContext.Provider value={value}>
       {children}
     </AuthContext.Provider>
   );
