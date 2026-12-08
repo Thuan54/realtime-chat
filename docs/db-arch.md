@@ -50,3 +50,86 @@ apps/api/src/database/
 │
 └── connection.ts
 ```
+
+
+### Table: `users`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| id | UUID | Unique identifier for each user. |
+| email | VARCHAR(255) | User's email address, stored in lowercase. |
+| username | VARCHAR(30) | User's unique username (3–30 characters). |
+| password\_hash | TEXT | Stores the hashed user password. |
+| is\_active | BOOLEAN | Indicates whether the user account is active. |
+| created\_at | TIMESTAMPTZ | Records when the user account was created. |
+| updated\_at | TIMESTAMPTZ | Records the last account update time. |
+| deleted\_at | TIMESTAMPTZ | Records the account soft-deletion time; NULL means not deleted. |
+
+
+### Table: `user_profiles`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| user\_id | UUID | Unique user identifier; references `users.id`. |
+| display\_name | VARCHAR(50) | User's public display name. |
+| avatar\_url | TEXT | URL of the user's profile avatar. |
+| bio | VARCHAR(255) | Short personal biography or profile description. |
+| created\_at | TIMESTAMPTZ | Records when the profile was created. |
+| updated\_at | TIMESTAMPTZ | Records the last profile update time. |
+
+
+### Table: `friendships`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| id | UUID | Unique identifier for each friendship request. |
+| requester\_id | UUID | References `users.id`; identifies the user who sends the friendship request. |
+| addressee\_id | UUID | References `users.id`; identifies the user who receives the friendship request. |
+| status | VARCHAR(20) | Friendship status: `pending`, `accepted`, or `rejected`. Defaults to `pending`. |
+| created\_at | TIMESTAMPTZ | Records when the friendship request was created. |
+| updated\_at | TIMESTAMPTZ | Records the last friendship status update time. |
+
+### Table: `sessions`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| id | UUID | Unique identifier for each session. |
+| user\_id | UUID | References `users.id`; identifies the user who owns the session. |
+| token\_hash | TEXT | Stores the SHA-256 hash of the session token. Must be unique. |
+| expires\_at | TIMESTAMPTZ | Records when the session expires. |
+| revoked\_at | TIMESTAMPTZ | Records when the session was revoked; NULL means the session is active. |
+| created\_at | TIMESTAMPTZ | Records when the session was created. |
+
+### Table: `conversations`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| id | UUID | Unique identifier for each conversation. |
+| conversation\_type | VARCHAR(20) | Defines the conversation type: `direct` or `group`. Defaults to `direct`. |
+| direct\_user\_low\_id | UUID | References `users.id`; stores the first user ID in a direct conversation pair (lower UUID). |
+| direct\_user\_high\_id | UUID | References `users.id`; stores the second user ID in a direct conversation pair (higher UUID). |
+| created\_by | UUID | References `users.id`; identifies the user who created the conversation. |
+| created\_at | TIMESTAMPTZ | Records when the conversation was created. |
+| updated\_at | TIMESTAMPTZ | Records the last conversation update time. |
+
+
+### Table: `conversation_members`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| id | UUID | Unique identifier for each conversation membership record. |
+| conversation\_id | UUID | References `conversations.id`; identifies the conversation. |
+| user\_id | UUID | References `users.id`; identifies the member participating in the conversation. |
+| joined\_at | TIMESTAMPTZ | Records when the user joined the conversation. |
+
+
+### Table: `messages`
+
+| Field | Type | Purpose |
+| --- | --- | --- |
+| id | UUID | Unique identifier for each message. |
+| conversation\_id | UUID | References `conversations.id`; identifies the conversation containing the message. |
+| sender\_id | UUID | References `users.id`; identifies the user who sent the message. |
+| client\_message\_id | UUID | Client-generated message identifier used to prevent duplicate message submissions. |
+| content | TEXT | Stores the message content. Must not be empty and cannot exceed 10,000 characters. |
+| created\_at | TIMESTAMPTZ | Records when the message was created. |

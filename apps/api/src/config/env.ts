@@ -13,6 +13,12 @@ export const env = {
   DB_POOL_MAX: Number(process.env.DB_POOL_MAX ?? 10),
   DB_IDLE_TIMEOUT: Number(process.env.DB_IDLE_TIMEOUT ?? 30000),
   DB_CONNECTION_TIMEOUT: Number(process.env.DB_CONNECTION_TIMEOUT ?? 5000),
+  
+  SESSION_COOKIE_NAME: "session_id",
+
+  SESSION_DURATION: 24 * 60 * 60 * 1000,
+
+  REMEMBER_ME_DURATION: 30 * 24 * 60 * 60 * 1000,
 
   LOG_LEVEL: process.env.LOG_LEVEL ?? "debug",
 } as const;
