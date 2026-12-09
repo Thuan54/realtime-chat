@@ -5,3 +5,7 @@ script.js
 merge.js
 files.md
 package-lock.json
+docker-compose.yml
+input.txt
+plan.md
+tree.md
