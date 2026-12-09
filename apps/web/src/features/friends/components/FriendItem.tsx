@@ -1,0 +1,47 @@
+import type { Friend } from "../types/friend.types";
+
+interface FriendItemProps {
+  friend: Friend;
+}
+
+const statusLabels: Record<string, string> = {
+  online: "Online",
+  idle: "Idle",
+  dnd: "Do Not Disturb",
+  offline: "Offline",
+};
+
+export default function FriendItem({ friend }: FriendItemProps) {
+  const displayName = friend.displayName || friend.username;
+
+  return (
+    <div className="friend-item">
+      <div className="friend-avatar-wrapper">
+        <div className="avatar avatar-lg">
+          {friend.avatarUrl ? (
+            <img src={friend.avatarUrl} alt={displayName} />
+          ) : (
+            <span>
+              {displayName.charAt(0).toUpperCase()}
+            </span>
+          )}
+        </div>
+
+        <span
+          className={`avatar-status friend-status-indicator friend-status-${friend.status}`}
+          aria-label={statusLabels[friend.status] || "Unknown"}
+        />
+      </div>
+
+      <div className="friend-info">
+        <span className="text-body text-bold u-truncate">
+          {displayName}
+        </span>
+
+        <span className="text-small text-muted u-truncate">
+          {statusLabels[friend.status] || friend.status}
+        </span>
+      </div>
+    </div>
+  );
+}
