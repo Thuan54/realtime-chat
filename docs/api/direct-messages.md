@@ -1,35 +1,20 @@
 # Direct Messages API
 
-## Overview
-
-Direct Messages allow authenticated users to communicate privately.
-
-Phase 1 uses REST APIs.
-
-Real-time communication will be implemented in a later phase.
-
-## Base URL
-
-All endpoints use the existing API base URL.
-
-Example:
-
-/api/v1
-
-## Authentication
-
 All endpoints require authentication.
 
-The authenticated user is identified through the existing
-authentication middleware and session.
+Authentication uses the existing session cookie.
 
-## 1. Conversations
+Base path: `/api/conversations`
 
-### GET /conversations
+## 1. Get Conversations
 
-Get all conversations belonging to the authenticated user.
+GET `/conversations`
 
-Response:
+Returns the authenticated user's direct conversations.
+
+### Response
+
+Status: 200
 
 {
   "success": true,
@@ -38,77 +23,66 @@ Response:
       {
         "id": "conversation-uuid",
         "type": "direct",
-        "participant": {
+        "recipient": {
           "id": "user-uuid",
           "username": "john",
           "displayName": "John",
-          "avatarUrl": null,
-          "status": "online"
+          "avatarUrl": null
         },
         "lastMessage": {
           "id": "message-uuid",
           "content": "Hello!",
           "senderId": "user-uuid",
-          "createdAt": "2026-12-09T08:00:00Z"
+          "createdAt": "2026-12-09T10:00:00.000Z"
         },
-        "updatedAt": "2026-12-09T08:00:00Z"
+        "createdAt": "2026-12-09T09:00:00.000Z",
+        "updatedAt": "2026-12-09T10:00:00.000Z"
       }
     ]
   }
 }
 
-### POST /conversations
+## 2. Create Conversation
 
-Create a direct conversation or retrieve an existing
-conversation between the authenticated user and recipient.
+POST `/conversations`
 
-Request:
+Creates a direct conversation or returns an existing one.
+
+Only accepted friends can create conversations.
+
+### Request
 
 {
-  "recipientId": "user-uuid"
+  "userId": "user-uuid"
 }
 
-Response:
+### Response
+
+Status: 201
 
 {
   "success": true,
   "data": {
     "conversation": {
-      "id": "conversation-uuid",
-      "type": "direct",
-      "participant": {
-        "id": "user-uuid",
-        "username": "john",
-        "displayName": "John",
-        "avatarUrl": null,
-        "status": "online"
-      },
-      "lastMessage": null,
-      "updatedAt": "2026-12-09T08:00:00Z"
+      "id": "conversation-uuid"
     }
   }
 }
 
-### GET /conversations/:conversationId
+## 3. Get Messages
 
-Get conversation details.
+GET `/conversations/:conversationId/messages`
 
-Response:
+Returns messages in chronological order.
 
-{
-  "success": true,
-  "data": {
-    "conversation": {}
-  }
-}
+### Query parameters
 
-## 2. Messages
+- limit: Number of messages (default: 50, maximum: 100).
+- before: ISO 8601 timestamp for pagination.
 
-### GET /conversations/:conversationId/messages
+### Response
 
-Get messages belonging to a conversation.
-
-Response:
+Status: 200
 
 {
   "success": true,
@@ -117,33 +91,39 @@ Response:
       {
         "id": "message-uuid",
         "conversationId": "conversation-uuid",
-        "senderId": "user-uuid",
-        "clientMessageId": null,
-        "content": "Hello!",
-        "createdAt": "2026-12-09T08:00:00Z",
         "sender": {
           "id": "user-uuid",
           "username": "john",
           "displayName": "John",
           "avatarUrl": null
-        }
+        },
+        "content": "Hello!",
+        "createdAt": "2026-12-09T10:00:00.000Z"
       }
-    ]
+    ],
+    "nextCursor": null
   }
 }
 
-### POST /conversations/:conversationId/messages
+## 4. Send Message
 
-Send a message.
+POST `/conversations/:conversationId/messages`
 
-Request:
+Sends a message.
+
+### Request
 
 {
-  "clientMessageId": "uuid",
-  "content": "Hello!"
+  "content": "Hello!",
+  "clientMessageId": "optional-uuid"
 }
 
-Response:
+`clientMessageId` is optional and can be used to prevent duplicate
+messages when retrying requests.
+
+### Response
+
+Status: 201
 
 {
   "success": true,
@@ -151,50 +131,31 @@ Response:
     "message": {
       "id": "message-uuid",
       "conversationId": "conversation-uuid",
-      "senderId": "user-uuid",
-      "clientMessageId": "uuid",
-      "content": "Hello!",
-      "createdAt": "2026-12-09T08:00:00Z",
       "sender": {
         "id": "user-uuid",
         "username": "john",
         "displayName": "John",
         "avatarUrl": null
-      }
+      },
+      "content": "Hello!",
+      "createdAt": "2026-12-09T10:00:00.000Z"
     }
   }
 }
 
-## 3. Error responses
+## Error responses
 
-All endpoints should follow the existing API error response format.
-
-Examples:
-
-- 400: Invalid request.
+- 400: Invalid request data.
 - 401: Authentication required.
-- 403: User is not a conversation member.
-- 404: Conversation or recipient not found.
+- 403: Users are not accepted friends.
+- 404: Conversation or resource not found.
 - 500: Internal server error.
 
-## 4. Phase 1 limitations
+## Notes
 
-The following features are intentionally excluded:
-
-- WebSocket communication.
-- Typing indicators.
-- Read receipts.
-- Message reactions.
-- Message editing.
-- Message deletion.
-- File attachments.
-- Group conversations.
-- Message pagination.
-
-## 5. Future improvements
-
-- Cursor-based message pagination.
-- Real-time message delivery.
-- Online presence synchronization.
-- Message delivery status.
-- Group conversations.
+- All endpoints require authentication.
+- Users can only access conversations they belong to.
+- Users can only send messages to conversations they belong to.
+- Direct conversations are unique per user pair.
+- Messages are stored in PostgreSQL.
+- Real-time delivery through WebSockets will be implemented later.
