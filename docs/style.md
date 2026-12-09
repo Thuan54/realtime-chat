@@ -26,20 +26,35 @@ AI agents and developers MUST use this document to identify existing CSS classes
 All CSS is located in `/frontent/styles/`. Read  `css-arch.md` to know responsibility for each file. **Only for modifying or adding new class**
 
 ---
-
-## 3\. Global Layout Classes
+## Global Layout & Navigation
 
 | Class | Purpose |
 | --- | --- |
 | `.app-layout` | Main application wrapper |
 | `.app-container` | Main content container |
+| `.app-page` | Page wrapper |
 | `.app-header` | Application header |
 | `.app-content` | Main content area |
 | `.app-sidebar` | Generic sidebar |
+| `.app-server-sidebar` | Server navigation sidebar |
+| `.app-dm-sidebar` | Direct messages sidebar |
 | `.app-overlay` | Full-screen overlay |
-| `.app-page` | Page wrapper |
+| `.app-sidebar-link` | Sidebar navigation link |
+| `.app-sidebar-link-active` | Active sidebar link |
+| `.app-sidebar-section` | Sidebar section |
+| `.app-sidebar-section-header` | Sidebar section heading |
+| `.server-navigation` | Server navigation container |
+| `.server-navigation-item` | Server navigation button |
+| `.server-navigation-home` | Home navigation button |
+| `.server-navigation-divider` | Navigation divider |
+| `.dm-sidebar-header` | DM sidebar header |
+| `.dm-sidebar-navigation` | DM navigation container |
+| `.dm-sidebar-footer` | DM navigation footer |
+| `.dm-empty` | Empty DM placeholder |
+| `.user-panel` | Current user panel |
+| `.user-panel-info` | Current user information |
 
-## 4\. Typography Classes
+## Typography
 
 | Class | Purpose |
 | --- | --- |
@@ -53,7 +68,7 @@ All CSS is located in `/frontent/styles/`. Read  `css-arch.md` to know responsib
 | `.text-bold` | Bold text |
 | `.text-center` | Center-aligned text |
 
-## 5\. Button Classes
+## Buttons
 
 | Class | Purpose |
 | --- | --- |
@@ -69,11 +84,7 @@ All CSS is located in `/frontent/styles/`. Read  `css-arch.md` to know responsib
 | `.btn-icon` | Icon-only button |
 | `.btn-disabled` | Disabled appearance |
 
-Usage:
-
-`className="btn btn-primary btn-md"`
-
-## 6\. Input Classes
+## Inputs & Forms
 
 | Class | Purpose |
 | --- | --- |
@@ -85,7 +96,7 @@ Usage:
 | `.input-error` | Error state |
 | `.input-disabled` | Disabled state |
 
-## 7\. Card Classes
+## Cards
 
 | Class | Purpose |
 | --- | --- |
@@ -97,20 +108,20 @@ Usage:
 | `.card-footer` | Card footer |
 | `.card-interactive` | Interactive card |
 
-## 8\. Avatar Classes
+## Avatars
 
 | Class | Purpose |
 | --- | --- |
 | `.avatar` | Base avatar |
-| `.avatar-xs` | Extra small |
-| `.avatar-sm` | Small |
-| `.avatar-md` | Medium |
-| `.avatar-lg` | Large |
-| `.avatar-xl` | Extra large |
+| `.avatar-xs` | Extra small avatar |
+| `.avatar-sm` | Small avatar |
+| `.avatar-md` | Medium avatar |
+| `.avatar-lg` | Large avatar |
+| `.avatar-xl` | Extra large avatar |
 | `.avatar-status` | Status indicator |
 | `.avatar-group` | Avatar collection |
 
-## 9\. Badge Classes
+## Badges
 
 | Class | Purpose |
 | --- | --- |
@@ -121,7 +132,7 @@ Usage:
 | `.badge-danger` | Error badge |
 | `.badge-neutral` | Neutral badge |
 
-## 10\. Navigation Classes
+## Navigation Components
 
 | Class | Purpose |
 | --- | --- |
@@ -134,7 +145,7 @@ Usage:
 | `.nav-header` | Navigation heading |
 | `.nav-user` | User navigation section |
 
-## 11\. Modal Classes
+## Modals
 
 | Class | Purpose |
 | --- | --- |
@@ -145,7 +156,7 @@ Usage:
 | `.modal-footer` | Modal actions |
 | `.modal-close` | Close button |
 
-## 12\. Dropdown Classes
+## Dropdowns
 
 | Class | Purpose |
 | --- | --- |
@@ -156,7 +167,7 @@ Usage:
 | `.dropdown-divider` | Dropdown separator |
 | `.dropdown-item-active` | Selected option |
 
-## 13\. Tooltip Classes
+## Tooltips
 
 | Class | Purpose |
 | --- | --- |
@@ -165,7 +176,7 @@ Usage:
 | `.tooltip-top` | Top placement |
 | `.tooltip-bottom` | Bottom placement |
 
-## 14\. Chat Classes
+## Chat
 
 | Class | Purpose |
 | --- | --- |
@@ -182,20 +193,33 @@ Usage:
 | `.chat-mention` | Mention styling |
 | `.chat-divider` | Message separator |
 
-## 15\. Friends Classes
+## Friends
 
 | Class | Purpose |
 | --- | --- |
 | `.friends-layout` | Friends page wrapper |
 | `.friends-header` | Friends header |
+| `.friends-tabs` | Friends tab container |
+| `.friends-tab` | Friends tab button |
+| `.friends-tab-active` | Active friends tab |
+| `.friends-page-content` | Friends content area |
 | `.friends-list` | Friends collection |
+| `.friends-list-heading` | Friends list heading |
+| `.friends-state` | Loading, error, or empty state |
+| `.friends-empty-icon` | Empty state illustration |
 | `.friend-item` | Friend row |
 | `.friend-avatar` | Friend avatar |
+| `.friend-avatar-wrapper` | Friend avatar wrapper |
 | `.friend-info` | Friend information |
 | `.friend-actions` | Friend actions |
 | `.friend-status` | Online status |
+| `.friend-status-indicator` | Friend status indicator |
+| `.friend-status-online` | Online status |
+| `.friend-status-idle` | Idle status |
+| `.friend-status-dnd` | Do not disturb status |
+| `.friend-status-offline` | Offline status |
 
-## 16\. Profile Classes
+## Profile
 
 | Class | Purpose |
 | --- | --- |
@@ -207,7 +231,7 @@ Usage:
 | `.profile-actions` | Profile actions |
 | `.profile-bio` | Profile description |
 
-## 17\. Settings Classes
+## Settings
 
 | Class | Purpose |
 | --- | --- |
@@ -219,7 +243,7 @@ Usage:
 | `.settings-row` | Setting row |
 | `.settings-description` | Setting description |
 
-## 18\. Utility Classes
+## Utility Classes
 
 | Class | Purpose |
 | --- | --- |
@@ -238,9 +262,7 @@ Usage:
 | `.u-gap-md` | Medium gap |
 | `.u-gap-lg` | Large gap |
 
----
-
-## 19\. Class Composition Rules
+## 3\. Class Composition Rules
 
 Combine classes to build component variations.
 
@@ -264,7 +286,7 @@ Do not create a new class for every visual combination.
 
 ---
 
-## 20\. Creating New Classes
+## 4\. Creating New Classes
 
 Create new classes only when:
 
@@ -288,7 +310,7 @@ When adding a new reusable class:
 
 ---
 
-## 21\. AI Agent Instructions
+## 5\. AI Agent Instructions
 
 Before implementing any UI:
 
