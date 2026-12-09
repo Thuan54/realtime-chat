@@ -1,20 +1,21 @@
 import {
-  BrowserRouter,
-  Navigate,
-  Route,
-  Routes,
+  BrowserRouter, Navigate, Route, Routes,
 } from "react-router-dom";
 
 import LoginPage from "../../pages/auth/LoginPage";
 import RegisterPage from "../../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../../pages/auth/ForgotPasswordPage";
+import FriendsPage from "../../pages/friends/FriendsPage";
 
+import AppLayout from "../../components/layout/AppLayout";
 import ProtectedRoute from "./ProtectedRoute";
 
 export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
+        <Route path="/" element={<Navigate to="/channels/@me" replace />} />
+
         <Route path="/" element={<Navigate to="/login" replace />} />
 
         <Route path="/login" element={<LoginPage />} />
@@ -26,13 +27,15 @@ export default function AppRouter() {
         />
 
         <Route element={<ProtectedRoute />}>
-          <Route
-            path="/channels/@me"
-            element={<div>Home page coming soon</div>}
-          />
+          <Route element={<AppLayout />}>
+            <Route
+              path="/channels/@me"
+              element={<FriendsPage />}
+            />
+          </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to="/login" replace />} />
+        <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
     </BrowserRouter>
   );
