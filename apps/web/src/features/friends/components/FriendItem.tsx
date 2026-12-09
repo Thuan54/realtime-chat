@@ -1,3 +1,9 @@
+import { useNavigate } from "react-router-dom";
+
+import { MessageCircle } from "lucide-react";
+
+import { useCreateConversation } from "../../conversations";
+
 import type { Friend } from "../types/friend.types";
 
 interface FriendItemProps {
@@ -12,7 +18,24 @@ const statusLabels: Record<string, string> = {
 };
 
 export default function FriendItem({ friend }: FriendItemProps) {
+  const navigate = useNavigate();
+
+  const createConversation = useCreateConversation();
+
   const displayName = friend.displayName || friend.username;
+
+  const handleMessage = () => {
+    createConversation.mutate(
+      {
+        recipientId: friend.id,
+      },
+      {
+        onSuccess: (conversation) => {
+          navigate(`/channels/@me/${conversation.id}`);
+        },
+      }
+    );
+  };
 
   return (
     <div className="friend-item">
@@ -41,6 +64,19 @@ export default function FriendItem({ friend }: FriendItemProps) {
         <span className="text-small text-muted u-truncate">
           {statusLabels[friend.status] || friend.status}
         </span>
+      </div>
+
+      <div className="friend-actions">
+        <button
+          type="button"
+          className="btn btn-secondary btn-sm"
+          onClick={handleMessage}
+          disabled={createConversation.isPending}
+          aria-label={`Message ${displayName}`}
+          title="Send message"
+        >
+          <MessageCircle size={18} />
+        </button>
       </div>
     </div>
   );

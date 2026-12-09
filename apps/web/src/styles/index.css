@@ -20,4 +20,5 @@
 @import "./pages/friends.css";
 @import "./pages/settings.css";
 @import "./pages/profile.css";
-@import "./pages/auth.css"
+@import "./pages/auth.css";
+@import "./pages/direct-messages.css";

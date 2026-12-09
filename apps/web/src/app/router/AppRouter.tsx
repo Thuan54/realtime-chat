@@ -1,11 +1,15 @@
 import {
-  BrowserRouter, Navigate, Route, Routes,
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
 } from "react-router-dom";
 
 import LoginPage from "../../pages/auth/LoginPage";
 import RegisterPage from "../../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../../pages/auth/ForgotPasswordPage";
 import FriendsPage from "../../pages/friends/FriendsPage";
+import DirectMessagesPage from "../../pages/messages/DirectMessagesPage";
 
 import AppLayout from "../../components/layout/AppLayout";
 import ProtectedRoute from "./ProtectedRoute";
@@ -14,11 +18,13 @@ export default function AppRouter() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Navigate to="/channels/@me" replace />} />
-
-        <Route path="/" element={<Navigate to="/login" replace />} />
+        <Route
+          path="/"
+          element={<Navigate to="/channels/@me" replace />}
+        />
 
         <Route path="/login" element={<LoginPage />} />
+
         <Route path="/register" element={<RegisterPage />} />
 
         <Route
@@ -32,10 +38,18 @@ export default function AppRouter() {
               path="/channels/@me"
               element={<FriendsPage />}
             />
+
+            <Route
+              path="/channels/@me/:conversationId"
+              element={<DirectMessagesPage />}
+            />
           </Route>
         </Route>
 
-        <Route path="*" element={<Navigate to="/" replace />} />
+        <Route
+          path="*"
+          element={<Navigate to="/" replace />}
+        />
       </Routes>
     </BrowserRouter>
   );

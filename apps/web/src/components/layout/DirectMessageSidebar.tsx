@@ -1,12 +1,20 @@
-import { NavLink } from "react-router-dom";
+import { NavLink, useNavigate } from "react-router-dom";
+
+import { Plus } from "lucide-react";
 
 import UserPanel from "./UserPanel";
 
+import { ConversationList } from "../../features/conversations";
+
 export default function DirectMessageSidebar() {
+const navigate = useNavigate();
+
   return (
     <aside className="app-sidebar app-dm-sidebar">
       <div className="dm-sidebar-header">
-        <span className="text-title">Messages</span>
+        <span className="text-title">
+          Messages
+        </span>
       </div>
 
       <nav className="dm-sidebar-navigation">
@@ -14,7 +22,9 @@ export default function DirectMessageSidebar() {
           to="/channels/@me"
           end
           className={({ isActive }) =>
-            `app-sidebar-link ${isActive ? "app-sidebar-link-active" : ""}`
+            `app-sidebar-link ${
+              isActive ? "app-sidebar-link-active" : ""
+            }`
           }
         >
           <span>👥</span>
@@ -30,17 +40,15 @@ export default function DirectMessageSidebar() {
             <button
               type="button"
               className="btn btn-ghost btn-sm"
-              disabled
-              aria-label="Create direct message"
-              title="Coming soon"
+              aria-label="Start a direct message"
+              title="Start a direct message"
+              onClick={() => navigate("/channels/@me")}
             >
-              +
+              <Plus size={16} />
             </button>
           </div>
 
-          <p className="text-small text-muted dm-empty">
-            Your conversations will appear here.
-          </p>
+          <ConversationList />
         </div>
       </nav>
 
