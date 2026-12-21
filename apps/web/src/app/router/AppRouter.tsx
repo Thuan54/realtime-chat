@@ -11,6 +11,7 @@ import ForgotPasswordPage from "../../pages/auth/ForgotPasswordPage";
 import FriendsPage from "../../pages/friends/FriendsPage";
 import DirectMessagesPage from "../../pages/messages/DirectMessagesPage";
 import AppearanceSettingsPage from "../../pages/settings/AppearanceSettingsPage";
+import NotificationSettingsPage from "../../pages/settings/NotificationSettingsPage";
 import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -54,6 +55,11 @@ export default function AppRouter() {
             <Route
               path="/settings/appearance"
               element={<AppearanceSettingsPage />}
+            />
+
+            <Route
+              path="/settings/notifications"
+              element={<NotificationSettingsPage />}
             />
           </Route>
         </Route>
