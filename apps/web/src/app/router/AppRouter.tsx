@@ -76,9 +76,15 @@ export default function AppRouter() {
             />
 
             <Route
+              path="/notifications"
+              element={<NotificationsPage />}
+            />
+            
+            <Route
               path="/settings/account"
               element={<AccountSettingsPage />}
             />
+              
           </Route>
         </Route>
 
