@@ -11,4 +11,8 @@ export const friendService = {
 
     return response.data.data.friends;
   },
+
+  async sendFriendRequest(userId: string): Promise<void> {
+    await api.post("/friends/requests", { userId });
+  },
 };

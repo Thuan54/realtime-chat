@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { useAuth } from "../../features/auth/hooks/useAuth";
 
@@ -31,9 +31,14 @@ export default function UserPanel() {
       </div>
 
       <div className="user-panel-info">
-        <span className="text-small text-bold u-truncate">
-          {displayName}
-        </span>
+        <Link
+          to={user ? `/users/${user.id}` : "/channels/@me"}
+          className="user-panel-profile-link"
+        >
+          <span className="text-small text-bold u-truncate">
+            {displayName}
+          </span>
+        </Link>
 
         <span className="text-small text-muted u-truncate">
           Online

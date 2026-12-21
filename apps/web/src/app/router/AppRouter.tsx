@@ -10,6 +10,7 @@ import RegisterPage from "../../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../../pages/auth/ForgotPasswordPage";
 import FriendsPage from "../../pages/friends/FriendsPage";
 import DirectMessagesPage from "../../pages/messages/DirectMessagesPage";
+import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
 import ProtectedRoute from "./ProtectedRoute";
@@ -42,6 +43,11 @@ export default function AppRouter() {
             <Route
               path="/channels/@me/:conversationId"
               element={<DirectMessagesPage />}
+            />
+
+            <Route
+              path="/users/:userId"
+              element={<UserProfilePage />}
             />
           </Route>
         </Route>
