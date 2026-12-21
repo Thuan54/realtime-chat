@@ -13,7 +13,7 @@ The API prefix is configurable. It defaults to:
 
 All endpoint paths below are relative to that prefix.
 
-## Authentication
+Base path: `/api/conversations`
 
 Every endpoint requires authentication through the existing HTTP-only session
 cookie. A bearer token is not used.
