@@ -1,4 +1,4 @@
-import { useNavigate } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 
 import { MessageCircle } from "lucide-react";
 
@@ -26,9 +26,7 @@ export default function FriendItem({ friend }: FriendItemProps) {
 
   const handleMessage = () => {
     createConversation.mutate(
-      {
-        recipientId: friend.id,
-      },
+      { userId: friend.id },
       {
         onSuccess: (conversation) => {
           navigate(`/channels/@me/${conversation.id}`);
@@ -39,32 +37,38 @@ export default function FriendItem({ friend }: FriendItemProps) {
 
   return (
     <div className="friend-item">
-      <div className="friend-avatar-wrapper">
-        <div className="avatar avatar-lg">
-          {friend.avatarUrl ? (
-            <img src={friend.avatarUrl} alt={displayName} />
-          ) : (
-            <span>
-              {displayName.charAt(0).toUpperCase()}
-            </span>
-          )}
+      <Link
+        to={`/users/${friend.id}`}
+        className="friend-profile-link"
+        aria-label={`View ${displayName}'s profile`}
+      >
+        <div className="friend-avatar-wrapper">
+          <div className="avatar avatar-lg">
+            {friend.avatarUrl ? (
+              <img src={friend.avatarUrl} alt={displayName} />
+            ) : (
+              <span>
+                {displayName.charAt(0).toUpperCase()}
+              </span>
+            )}
+          </div>
+
+          <span
+            className={`avatar-status friend-status-indicator friend-status-${friend.status}`}
+            aria-label={statusLabels[friend.status] || "Unknown"}
+          />
         </div>
 
-        <span
-          className={`avatar-status friend-status-indicator friend-status-${friend.status}`}
-          aria-label={statusLabels[friend.status] || "Unknown"}
-        />
-      </div>
+        <div className="friend-info">
+          <span className="text-body text-bold u-truncate">
+            {displayName}
+          </span>
 
-      <div className="friend-info">
-        <span className="text-body text-bold u-truncate">
-          {displayName}
-        </span>
-
-        <span className="text-small text-muted u-truncate">
-          {statusLabels[friend.status] || friend.status}
-        </span>
-      </div>
+          <span className="text-small text-muted u-truncate">
+            {statusLabels[friend.status] || friend.status}
+          </span>
+        </div>
+      </Link>
 
       <div className="friend-actions">
         <button

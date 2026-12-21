@@ -18,7 +18,7 @@ export const conversationService = {
 
   async createConversation(
     data: CreateConversationRequest
-  ): Promise<Conversation> {
+  ): Promise<{ id: string }> {
     const response = await api.post<CreateConversationResponse>(
       "/conversations",
       data

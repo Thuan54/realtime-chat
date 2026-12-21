@@ -31,12 +31,14 @@ export interface ConversationsResponse {
 }
 
 export interface CreateConversationRequest {
-  recipientId: string;
+  userId: string;
 }
 
 export interface CreateConversationResponse {
   success: boolean;
   data: {
-    conversation: Conversation;
+    conversation: {
+      id: string;
+    };
   };
 }
