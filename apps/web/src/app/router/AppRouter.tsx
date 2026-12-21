@@ -15,6 +15,8 @@ import NotificationSettingsPage from "../../pages/settings/NotificationSettingsP
 import PrivacySettingsPage from "../../pages/settings/PrivacySettingsPage";
 import ProfileSettingsPage from "../../pages/settings/ProfileSettingsPage";
 import AccountSettingsPage from "../../pages/settings/AccountSettingsPage";
+import NotificationsPage from "../../pages/notifications/NotificationsPage";
+import TextChannelPage from "../../pages/channels/TextChannelPage";
 import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -79,12 +81,15 @@ export default function AppRouter() {
               path="/notifications"
               element={<NotificationsPage />}
             />
-            
+
             <Route
               path="/settings/account"
               element={<AccountSettingsPage />}
             />
-              
+
+            <Route
+              path="/channels/:communityId/:channelId"
+              element={<TextChannelPage />}
           </Route>
         </Route>
 
