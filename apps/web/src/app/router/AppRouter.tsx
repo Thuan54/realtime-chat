@@ -18,6 +18,7 @@ import AccountSettingsPage from "../../pages/settings/AccountSettingsPage";
 import NotificationsPage from "../../pages/notifications/NotificationsPage";
 import TextChannelPage from "../../pages/channels/TextChannelPage";
 import CommunityPage from "../../pages/community/CommunityPage";
+import MessageRequestsPage from "../../pages/message-requests/MessageRequestsPage";
 import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -96,6 +97,11 @@ export default function AppRouter() {
             <Route
               path="/channels/:communityId"
               element={<CommunityPage />}
+            />
+
+            <Route
+              path="/message-requests"
+              element={<MessageRequestsPage />}
           </Route>
         </Route>
 
