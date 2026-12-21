@@ -14,6 +14,7 @@ import AppearanceSettingsPage from "../../pages/settings/AppearanceSettingsPage"
 import NotificationSettingsPage from "../../pages/settings/NotificationSettingsPage";
 import PrivacySettingsPage from "../../pages/settings/PrivacySettingsPage";
 import ProfileSettingsPage from "../../pages/settings/ProfileSettingsPage";
+import NotificationsPage from "../../pages/notifications/NotificationsPage";
 import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -72,6 +73,11 @@ export default function AppRouter() {
             <Route
               path="/settings/profile"
               element={<ProfileSettingsPage />}
+            />
+
+            <Route
+              path="/notifications"
+              element={<NotificationsPage />}
             />
           </Route>
         </Route>
