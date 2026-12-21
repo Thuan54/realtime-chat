@@ -13,6 +13,7 @@ import DirectMessagesPage from "../../pages/messages/DirectMessagesPage";
 import AppearanceSettingsPage from "../../pages/settings/AppearanceSettingsPage";
 import NotificationSettingsPage from "../../pages/settings/NotificationSettingsPage";
 import PrivacySettingsPage from "../../pages/settings/PrivacySettingsPage";
+import ProfileSettingsPage from "../../pages/settings/ProfileSettingsPage";
 import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -66,6 +67,11 @@ export default function AppRouter() {
             <Route
               path="/settings/privacy"
               element={<PrivacySettingsPage />}
+            />
+
+            <Route
+              path="/settings/profile"
+              element={<ProfileSettingsPage />}
             />
           </Route>
         </Route>
