@@ -10,6 +10,7 @@ import RegisterPage from "../../pages/auth/RegisterPage";
 import ForgotPasswordPage from "../../pages/auth/ForgotPasswordPage";
 import FriendsPage from "../../pages/friends/FriendsPage";
 import DirectMessagesPage from "../../pages/messages/DirectMessagesPage";
+import AppearanceSettingsPage from "../../pages/settings/AppearanceSettingsPage";
 import UserProfilePage from "../../pages/profile/UserProfilePage";
 
 import AppLayout from "../../components/layout/AppLayout";
@@ -48,6 +49,11 @@ export default function AppRouter() {
             <Route
               path="/users/:userId"
               element={<UserProfilePage />}
+            />
+
+            <Route
+              path="/settings/appearance"
+              element={<AppearanceSettingsPage />}
             />
           </Route>
         </Route>
