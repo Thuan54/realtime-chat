@@ -1,0 +1,52 @@
+services:
+  db:
+    image: postgres:16-alpine
+
+    container_name: realtime-chat-db
+
+    restart: unless-stopped
+
+    environment:
+      POSTGRES_DB: realtime-chat
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: pg
+
+    ports:
+      - "5432:5432"
+
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+    healthcheck:
+      test:
+        - CMD-SHELL
+        - pg_isready -U user -d realtime-chat
+
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: .
+      dockerfile: apps/Dockerfile
+      args:
+        VITE_API_URL: /api/v1
+
+    container_name: realtime-chat-app
+
+    restart: unless-stopped
+
+    env_file:
+      - ./apps/api/.env
+    environment:
+      DATABASE_URL: postgresql://user:pg@db:5432/realtime-chat
+    ports:
+      - "5173:80"
+
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
