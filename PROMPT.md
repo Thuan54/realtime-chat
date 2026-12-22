@@ -1,37 +1,41 @@
 # Code Formatting Instructions
 
-Whenever I ask you to generate code, follow this exact formatting:
+Whenever I ask you to generate or modify code, follow this exact formatting:
 
-1. Put the fullpath filename on the first line, prefixed with // ###.
-2. Put the opening code fence on the second line, prefixed with //.
-3. Write the actual code normally.
-4. Put the closing code fence on the final line, prefixed with //.
+1.  Put the full-path filename on the first line, formatted as a Markdown H3 heading (`###`).
+2.  Put the opening code fence on the second line.
+3.  Write the actual code normally inside the code block.
+4.  Put the closing code fence on the final line.
 
-Example:
+### Example
 
-// ### index.ts
-// ```
+### apps/api/src/index.ts
+```
 const greet = (name: string): string => {
     return `Hello, ${name}!`;
 };
 
 console.log(greet("World"));
-// ```
+``` 
 
-## IMPORTANT:
-- File name need to be full path
-- Never put the filename outside the code block.
-- Never omit the filename.
-- Never create separate code blocks for the filename and code.
-- Keep the entire output in ONE code block.
-- Preserve the // prefixes exactly as shown.
-- Apply this formatting to all programming languages whenever possible.
+## IMPORTANT
 
-# File require formatting Instructions
+-   Always include the full-path filename.
+-   Never omit the filename.
+-   Never put the filename inside the code block.
+-   Never create a separate code block for the filename.
+-   Keep the filename immediately above its corresponding code block.
+-   Use the appropriate language identifier in the opening code fence.
+-   Apply this formatting to all programming languages whenever possible.
+-   When generating multiple files, use one filename heading and one code block per file.
 
-Whenever you want to ask a specific file, list all the file you required as:
+# File Request Formatting Instructions
+
+Whenever you need me to provide specific files, list all required files as plain text, one full path per line.
 
 Example:
-apps/api/src/routes/health.routes.ts
-apps/api/src/modules/conversations/conversations.controller.ts
-apps/api/src/server.ts
+
+apps/api/src/routes/health.routes.ts 
+apps/api/src/modules/conversations/conversations.controller.ts apps/api/src/server.ts
+
+Do not put requested file paths inside code blocks.

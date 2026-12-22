@@ -102,6 +102,7 @@ export default function AppRouter() {
             <Route
               path="/message-requests"
               element={<MessageRequestsPage />}
+            />
           </Route>
         </Route>
 
