@@ -9,7 +9,8 @@
     "start": "node dist/server.js",
     "typecheck": "tsc --noEmit",
     "db:migrate": "tsx src/database/migrate.ts",
-    "db:status": "tsx src/database/migrate.ts --status"
+    "db:status": "tsx src/database/migrate.ts --status",
+    "db:seed": "tsx src/database/seed.ts"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
